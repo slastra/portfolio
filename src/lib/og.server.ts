@@ -12,13 +12,13 @@ import { accentHex, languageHex, type Repo } from './github';
 const WIDTH = 1200;
 const HEIGHT = 630;
 
-// Rosé Pine (dark). satori understands neither oklch nor the CSS variables, so these are the
-// hex originals of the tokens in app.css.
-const BASE = '#191724';
-const TEXT = '#e0def4';
-const SUBTLE = '#908caa';
-const MUTED = '#6e6a86';
-const OVERLAY = '#26233a';
+// Vague on black, as the site's dark mode. satori understands neither oklch nor the CSS variables, so these are the hex originals
+// of the dark tokens in app.css.
+const BASE = '#000000';
+const TEXT = '#cdcdcd';
+const SUBTLE = '#878787';
+const MUTED = '#777792';
+const OVERLAY = '#252530';
 
 type Style = Record<string, string | number>;
 type Child = Node | string | null | false;
@@ -124,9 +124,9 @@ function card(repo: Repo): Node {
 			overflow: 'hidden'
 		},
 		[
-			blob('-260px', '-380px', 900, 'rgba(235, 188, 186, 0.16)'),
-			blob('700px', '200px', 820, 'rgba(196, 167, 231, 0.13)'),
-			blob('420px', '-160px', 520, 'rgba(156, 207, 216, 0.08)'),
+			blob('-260px', '-380px', 900, 'rgba(110, 148, 178, 0.16)'),
+			blob('700px', '200px', 820, 'rgba(110, 148, 178, 0.13)'),
+			blob('420px', '-160px', 520, 'rgba(110, 148, 178, 0.08)'),
 			h(
 				'div',
 				{
@@ -144,7 +144,7 @@ function card(repo: Repo): Node {
 				[
 					h('div', { display: 'flex', ...mono(MUTED), fontSize: 18, letterSpacing: 7 }, [
 						'dev',
-						h('span', { color: accentHex.rose }, '.'),
+						h('span', { color: accentHex.func }, '.'),
 						'lastra.us · projects'
 					]),
 					h('div', { display: 'flex', flexDirection: 'column', gap: 24 }, [

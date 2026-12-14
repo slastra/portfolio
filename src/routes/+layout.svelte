@@ -19,17 +19,17 @@
 
 <div class="relative min-h-screen">
 	<div class="mesh" aria-hidden="true">
-		<span class="track rise"><span class="wash rose"></span></span>
-		<span class="track sink"><span class="wash iris"></span></span>
-		<span class="track lift"><span class="wash foam"></span></span>
-		<span class="track lift-far"><span class="wash pine"></span></span>
+		<span class="track rise"><span class="wash top-left"></span></span>
+		<span class="track sink"><span class="wash top-right"></span></span>
+		<span class="track lift"><span class="wash bottom-left"></span></span>
+		<span class="track lift-far"><span class="wash bottom-right"></span></span>
 	</div>
 
 	{@render children()}
 </div>
 
 <style>
-	/* A mesh gradient: soft radial washes in the Rosé Pine accents, each fading out by its own
+	/* A mesh gradient: soft radial washes of one color (--mesh-tint), each fading out by its own
 	   radius, so where they meet they blend instead of banding into rings. Kept faint: the page
 	   should read as the base colour with a hint of light at the edges.
 
@@ -83,39 +83,36 @@
 		height: 70vmax;
 		background: radial-gradient(
 			closest-side,
-			color-mix(in oklch, var(--wash) calc(var(--strength) * var(--mesh)), transparent),
+			color-mix(in oklch, var(--mesh-tint) calc(var(--strength) * var(--mesh)), transparent),
 			transparent
 		);
 		animation: var(--path) var(--period) ease-in-out infinite alternate;
 	}
 
-	/* Anchored around the edges so the middle of the page stays the plain base. */
-	.rose {
-		--wash: var(--rose);
+	/* Anchored around the edges so the middle of the page stays the plain base. One hue for all
+	   four, so every cell sits on the same tone; only the strength varies. */
+	.top-left {
 		--strength: 22%;
 		--path: mesh-drift-a;
 		--period: 26s;
 		left: -25vmax;
 		top: -30vmax;
 	}
-	.iris {
-		--wash: var(--iris);
-		--strength: 20%;
+	.top-right {
+		--strength: 18%;
 		--path: mesh-drift-b;
 		--period: 34s;
 		right: -28vmax;
 		top: -26vmax;
 	}
-	.foam {
-		--wash: var(--foam);
-		--strength: 14%;
+	.bottom-left {
+		--strength: 16%;
 		--path: mesh-drift-c;
 		--period: 30s;
 		left: -30vmax;
 		bottom: -32vmax;
 	}
-	.pine {
-		--wash: var(--pine);
+	.bottom-right {
 		--strength: 24%;
 		--path: mesh-drift-a;
 		--period: 38s;

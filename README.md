@@ -4,13 +4,13 @@ Source for dev.lastra.us, a live index of my public GitHub projects.
 
 Live: [dev.lastra.us](https://dev.lastra.us)
 
-SvelteKit · Tailwind v4 · Rosé Pine · Playfair Display, Spectral and IBM Plex Mono.
+SvelteKit · Tailwind v4 · Vague · Playfair Display, Spectral and IBM Plex Mono.
 
 ## How it works
 
 The page fetches `https://api.github.com/users/slastra/repos` server-side at request time with a 10-minute in-memory cache.
 
-Every repo also has its own server-rendered page at `/projects/<name>`, with its README rendered via `marked` + `isomorphic-dompurify` and code blocks highlighted by [Shiki](https://shiki.style) in Rosé Pine. READMEs are cached per repo until it is pushed to, or for 30 minutes at most. Relative links and images in a README are rewritten to point back at the repo on GitHub. On the index, a card opens that same page's content in a modal through a shallow navigation, so the URL changes to the project page and Back closes it.
+Every repo also has its own server-rendered page at `/projects/<name>`, with its README rendered via `marked` + `isomorphic-dompurify` and code blocks highlighted by [Shiki](https://shiki.style) with a Vague theme built from the Neovim plugin's syntax groups (`src/lib/vague-theme.ts`). READMEs are cached per repo until it is pushed to, or for 30 minutes at most. Relative links and images in a README are rewritten to point back at the repo on GitHub. On the index, a card opens that same page's content in a modal through a shallow navigation, so the URL changes to the project page and Back closes it.
 
 Each project page has its own title, description, canonical URL and JSON-LD (an `ItemPage` with a `BreadcrumbList` and the repo as `SoftwareSourceCode`, authored by the same `Person` the index declares). It also gets a 1200×630 preview image generated at `/projects/<name>/og.png` with [satori](https://github.com/vercel/satori) + resvg. `/sitemap.xml` lists the index and every project page, with screenshots as image entries.
 
@@ -38,4 +38,4 @@ bun run start
 
 ## Credits
 
-Color palette by [Rosé Pine](https://rosepinetheme.com): *all natural pine, faux fur and a bit of soho vibes for the classy minimalist*. Used here under their MIT-style license; the visible accents (`rose`, `love`, `gold`, `pine`, `foam`, `iris`) are theirs.
+Color palette by [vague.nvim](https://github.com/vague2k/vague.nvim) (MIT). Vague is dark only, so the light mode is a companion derived from its hues. The six accent tokens (`func`, `error`, `warning`, `keyword`, `builtin`, `parameter`) are named for the Vague roles they come from.

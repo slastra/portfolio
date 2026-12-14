@@ -112,7 +112,7 @@
 		margin: auto;
 	}
 	.readme-dialog::backdrop {
-		background: oklch(0.18 0.025 295 / 0.7);
+		background: oklch(0 0 0 / 0.7);
 		backdrop-filter: blur(8px);
 	}
 </style>

@@ -46,45 +46,45 @@ export type RepoMedia = {
 	fromReadme: boolean;
 };
 
-type Accent = 'rose' | 'love' | 'gold' | 'pine' | 'foam' | 'iris';
+type Accent = 'func' | 'error' | 'warning' | 'keyword' | 'builtin' | 'parameter';
 
-// Rosé Pine's dark-variant hex values, for contexts that can't resolve the CSS variables (the
-// satori-rendered OG images, which also don't understand oklch).
+// Vague's hex value for each accent (see app.css), for contexts that can't resolve the
+// CSS variables (the satori-rendered OG images, which also don't understand oklch).
 export const accentHex: Record<Accent, string> = {
-	rose: '#ebbcba',
-	love: '#eb6f92',
-	gold: '#f6c177',
-	pine: '#31748f',
-	foam: '#9ccfd8',
-	iris: '#c4a7e7'
+	func: '#c48282',
+	error: '#d8647e',
+	warning: '#f3be7c',
+	keyword: '#6e94b2',
+	builtin: '#b4d4cf',
+	parameter: '#bb9dbd'
 };
 
 const languageAccent: Record<string, Accent> = {
-	TypeScript: 'foam',
-	JavaScript: 'gold',
-	Rust: 'rose',
-	Go: 'pine',
-	Zig: 'gold',
-	Vue: 'pine',
-	Svelte: 'love',
-	Python: 'iris',
-	C: 'foam',
-	'C++': 'love',
-	Shell: 'foam',
-	HTML: 'love',
-	CSS: 'iris',
-	Lua: 'iris',
-	Ruby: 'love',
-	Java: 'gold',
-	Swift: 'rose',
-	Kotlin: 'iris',
-	Nix: 'foam'
+	TypeScript: 'builtin',
+	JavaScript: 'warning',
+	Rust: 'func',
+	Go: 'keyword',
+	Zig: 'warning',
+	Vue: 'keyword',
+	Svelte: 'error',
+	Python: 'parameter',
+	C: 'builtin',
+	'C++': 'error',
+	Shell: 'builtin',
+	HTML: 'error',
+	CSS: 'parameter',
+	Lua: 'parameter',
+	Ruby: 'error',
+	Java: 'warning',
+	Swift: 'func',
+	Kotlin: 'parameter',
+	Nix: 'builtin'
 };
 
-/** Hex accent for a language, or Rosé Pine's muted grey when it has none. */
+/** Hex accent for a language, or Vague's comment grey when it has none. */
 export function languageHex(lang: string | null): string {
 	const accent = lang ? languageAccent[lang] : undefined;
-	return accent ? accentHex[accent] : '#6e6a86';
+	return accent ? accentHex[accent] : '#606079';
 }
 
 export function languageColor(lang: string | null): string {
@@ -96,8 +96,8 @@ export function languageColor(lang: string | null): string {
 export type Segment = { name: string; value: number; color: string };
 
 /**
- * A run of language bar segments, in the order given. Rosé Pine has six accents for far more
- * languages, so neighbours can share one (TypeScript and C are both foam, and sit side by side
+ * A run of language bar segments, in the order given. The palette has six accents for far more
+ * languages, so neighbours can share one (TypeScript and C are both builtin, and sit side by side
  * when weighted by code). A segment that would touch a same-coloured neighbour is drawn in a
  * deeper shade of it, or the bar would read the two as one. `null` is the catch-all "other".
  */

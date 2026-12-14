@@ -3,76 +3,96 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Rosé Pine Dawn (light) */
+/* Vague (vague2k/vague.nvim) is dark only, so light mode is a companion drawn from it: cool paper
+   in Vague's own blue-grey hue (285), and each accent kept at its Vague hue but taken down until it
+   holds 3:1 on the paper. The six accents are named for the Vague roles they come from. */
 :root {
 	/* Square everywhere: the frame is a ruled grid of hairlines, not floating cards. */
 	--radius: 0rem;
-	--background: oklch(0.97 0.01 75);
-	--foreground: oklch(0.44 0.05 295);
-	--card: oklch(0.98 0.008 80);
-	--card-foreground: oklch(0.44 0.05 295);
-	--popover: oklch(0.94 0.012 70);
-	--popover-foreground: oklch(0.44 0.05 295);
-	--primary: oklch(0.67 0.12 25);
-	--primary-foreground: oklch(0.97 0.01 75);
-	--secondary: oklch(0.94 0.012 70);
-	--secondary-foreground: oklch(0.44 0.05 295);
-	--muted: oklch(0.94 0.012 70);
-	--muted-foreground: oklch(0.64 0.025 290);
-	--accent: oklch(0.94 0.012 70);
-	--accent-foreground: oklch(0.44 0.05 295);
-	--destructive: oklch(0.58 0.13 10);
-	--border: oklch(0.94 0.015 60);
+	--background: oklch(0.972 0.004 285);
+	--foreground: oklch(0.30 0.018 285);
+	/* Two surface steps above the page, both in its hue and both toward the ink: --surface for
+	   cards, popovers and hovers, --surface-2 for controls, chips and code. Every surface token
+	   below is one of the two. */
+	--surface: oklch(0.945 0.005 285);
+	--surface-2: oklch(0.915 0.006 285);
+	--card: var(--surface);
+	--card-foreground: oklch(0.30 0.018 285);
+	--popover: var(--surface);
+	--popover-foreground: oklch(0.30 0.018 285);
+	/* A step deeper than --func: this one sets link text, which needs more than the 3:1 the
+	   accents are held to. */
+	--primary: oklch(0.56 0.094 19);
+	--primary-foreground: oklch(0.972 0.004 285);
+	--secondary: var(--surface-2);
+	--secondary-foreground: oklch(0.30 0.018 285);
+	--muted: var(--surface);
+	--muted-foreground: oklch(0.50 0.03 285);
+	--accent: var(--surface-2);
+	--accent-foreground: oklch(0.30 0.018 285);
+	--destructive: oklch(0.58 0.15 8);
+	--border: var(--surface-2);
 	/* The grid's rules, between cells and around the pinned header and footer. Heavier than
 	   --border, which stays for the lighter dividers inside controls and readme content. */
-	--rule: oklch(0.82 0.025 60);
-	/* Strength of the background mesh (+layout.svelte). Dawn's accents are deeper than the dark
-	   variant's, so the same mix reads heavier on paper. */
+	--rule: oklch(0.80 0.014 285);
+	/* The background mesh (+layout.svelte): its one color and its strength. The paper accents
+	   are deeper than Vague's own, so the same mix reads heavier here. */
+	--mesh-tint: var(--keyword);
 	--mesh: 0.45;
-	/* The header activity strip's bars: Dawn's subtle (#797593). */
-	--activity-ink: oklch(0.58 0.04 290);
-	--input: oklch(0.94 0.015 60);
-	--ring: oklch(0.58 0.08 305);
-	--rose: oklch(0.67 0.12 25);
-	--love: oklch(0.58 0.13 10);
-	--pine: oklch(0.50 0.08 215);
-	--iris: oklch(0.58 0.08 305);
-	--gold: oklch(0.75 0.14 65);
-	--foam: oklch(0.64 0.07 190);
+	/* The header activity strip's bars, a step deeper than --muted-foreground. */
+	--activity-ink: oklch(0.46 0.03 285);
+	--input: var(--surface-2);
+	--ring: oklch(0.635 0.065 324);
+	--func: oklch(0.64 0.094 19);
+	--error: oklch(0.65 0.169 8);
+	--keyword: oklch(0.625 0.071 243);
+	--parameter: oklch(0.635 0.065 324);
+	--warning: oklch(0.635 0.119 72);
+	--builtin: oklch(0.625 0.04 185);
 }
 
-/* Rosé Pine (dark) */
+/* Vague on black, as on the desktop (kitty, via tint): the page is #000000 rather than Vague's
+   own #141415, and the surfaces are neutral greys above it. The hex originals are in
+   src/lib/github.ts (accentHex) and src/lib/og.server.ts. */
 .dark {
-	--background: oklch(0.18 0.025 295);
-	--foreground: oklch(0.90 0.02 295);
-	--card: oklch(0.21 0.025 295);
-	--card-foreground: oklch(0.90 0.02 295);
-	--popover: oklch(0.24 0.03 295);
-	--popover-foreground: oklch(0.90 0.02 295);
-	--primary: oklch(0.82 0.07 25);
-	--primary-foreground: oklch(0.18 0.025 295);
-	--secondary: oklch(0.24 0.03 295);
-	--secondary-foreground: oklch(0.90 0.02 295);
-	--muted: oklch(0.24 0.03 295);
-	--muted-foreground: oklch(0.52 0.035 290);
-	--accent: oklch(0.32 0.03 290);
-	--accent-foreground: oklch(0.90 0.02 295);
-	--destructive: oklch(0.68 0.16 10);
-	--border: oklch(0.90 0.02 295 / 12%);
+	--background: oklch(0 0 0); /* #000000 */
+	--foreground: oklch(0.848 0 0); /* fg #cdcdcd */
+	/* Vague's own surfaces come in three tints (inactiveBg and line lean violet, visual leans
+	   green); here they are two neutral steps, the first the desktop's #121212. */
+	--surface: oklch(0.182 0 0); /* #121212 */
+	--surface-2: oklch(0.235 0 0); /* #1e1e1e */
+	--card: var(--surface);
+	--card-foreground: oklch(0.848 0 0);
+	--popover: var(--surface);
+	--popover-foreground: oklch(0.848 0 0);
+	--primary: oklch(0.674 0.082 19);
+	--primary-foreground: oklch(0 0 0);
+	--secondary: var(--surface-2);
+	--secondary-foreground: oklch(0.848 0 0);
+	--muted: var(--surface);
+	/* Vague's comment (#606079) lifted from 3.5:1 to 4.3:1 on black: it sets the small mono
+	   labels. */
+	--muted-foreground: oklch(0.55 0.04 285);
+	--accent: var(--surface-2);
+	--accent-foreground: oklch(0.848 0 0);
+	--destructive: oklch(0.651 0.147 8);
+	--border: oklch(0.848 0 0 / 12%);
 	/* Opaque, unlike --border: neighbouring cells draw their shared vertical rule on the same pixel,
-	   and two translucent rules stacked there would come out darker than one. This is the 28% mix
-	   of --foreground over --background, solid. */
-	--rule: oklch(0.38 0.025 295);
-	--mesh: 0.6;
+	   and two translucent rules stacked there would come out darker than one. A plain mix of
+	   --foreground over black came out too faint, so this one holds the 1.8:1 the rules had on
+	   Vague's own background. */
+	--rule: oklch(0.34 0 0);
+	/* Fainter than on paper: on black, any lift reads as a grey cast. */
+	--mesh: 0.35;
 	--activity-ink: var(--muted-foreground);
-	--input: oklch(0.90 0.02 295 / 15%);
-	--ring: oklch(0.76 0.10 305);
-	--rose: oklch(0.82 0.07 25);
-	--love: oklch(0.68 0.16 10);
-	--pine: oklch(0.55 0.08 215);
-	--iris: oklch(0.76 0.10 305);
-	--gold: oklch(0.84 0.12 70);
-	--foam: oklch(0.82 0.06 190);
+	--input: oklch(0.848 0 0 / 15%);
+	--ring: oklch(0.733 0.057 324);
+	--func: oklch(0.674 0.082 19); /* #c48282 */
+	--error: oklch(0.651 0.147 8); /* #d8647e */
+	--keyword: oklch(0.65 0.062 243); /* #6e94b2 */
+	--parameter: oklch(0.733 0.057 324); /* #bb9dbd */
+	--warning: oklch(0.835 0.103 72); /* #f3be7c */
+	--builtin: oklch(0.845 0.035 185); /* #b4d4cf */
 }
 
 @theme inline {
@@ -99,12 +119,12 @@
 	--color-rule: var(--rule);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
-	--color-rose: var(--rose);
-	--color-love: var(--love);
-	--color-pine: var(--pine);
-	--color-iris: var(--iris);
-	--color-gold: var(--gold);
-	--color-foam: var(--foam);
+	--color-func: var(--func);
+	--color-error: var(--error);
+	--color-keyword: var(--keyword);
+	--color-parameter: var(--parameter);
+	--color-warning: var(--warning);
+	--color-builtin: var(--builtin);
 
 	--font-sans: "Spectral", "Georgia", ui-serif, serif;
 	--font-heading: "Playfair Display Variable", "Georgia", ui-serif, serif;
@@ -142,6 +162,11 @@
 	body {
 		@apply bg-background text-foreground;
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+	}
+	/* On black the same grain lifts the page by a dozen levels, back up to Vague's own #141415, so
+	   dark mode gets a third of it. */
+	.dark body {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 	}
 }
 
@@ -206,7 +231,7 @@
 }
 
 /* Analogue-TV tuning noise for the banner while media loads. The tile is a mask rather than a
-   picture, so the colour comes from a Rosé Pine surface var and follows the theme into light and
+   picture, so the colour comes from a theme var and follows the theme into light and
    dark instead of being baked in. Its 10px blocks are pre-rasterised at 1:1, so the chunkiness
    never depends on image-rendering: pixelated being honoured on masks.
 
@@ -348,7 +373,7 @@
 .readme-prose li::marker { color: var(--muted-foreground); }
 
 .readme-prose blockquote {
-	border-left: 2px solid var(--iris);
+	border-left: 2px solid var(--parameter);
 	padding: 0.2em 0 0.2em 1em;
 	margin: 1em 0;
 	color: var(--muted-foreground);
@@ -359,7 +384,7 @@
 	font-family: var(--font-mono);
 	font-size: 0.85em;
 	background: color-mix(in oklch, var(--accent) 50%, transparent);
-	color: var(--rose);
+	color: var(--primary);
 	padding: 0.1em 0.4em;
 	border-radius: 0.25rem;
 	border: 1px solid var(--border);

@@ -32,7 +32,7 @@
 <!-- A single-series emphasis column strip: every rolling week in the de-emphasis ink, the newest
      in the accent, all on one shared midline. No legend (one series; the label names it) and one
      direct label, the newest week's value, which also gives the light theme's accent the
-     visible-label relief it needs (it sits under 3:1 on Dawn's paper). The side columns are equal
+     visible-label relief it needs (the light theme's accents only just clear 3:1 on the paper). The side columns are equal
      widths so the bars themselves, not the strip as a whole, sit on the header's centre line. -->
 <div
 	class="grid grid-cols-[12rem_auto_12rem] items-center gap-3 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground"
@@ -91,8 +91,8 @@
 </div>
 
 <style>
-	/* Dark: Rosé Pine's muted. Dawn: its subtle, one step deeper, since muted fails 3:1 on paper
-	   and sits too close to the accent (checked with the dataviz palette validator). */
+	/* Dark: the muted foreground. Light: one step deeper, since the muted tone sits too close to
+	   the paper (see --activity-ink in app.css). */
 	.bar-ink {
 		background-color: var(--activity-ink);
 	}

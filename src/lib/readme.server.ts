@@ -4,6 +4,7 @@ import { createHighlighter, type Highlighter } from 'shiki';
 import DOMPurify from 'isomorphic-dompurify';
 import { ATTACHMENT_LINE, githubHeaders } from './github.server';
 import type { Repo } from './github';
+import { vague } from './vague-theme';
 
 const USER = 'slastra';
 const TTL_MS = 30 * 60 * 1000;
@@ -22,7 +23,7 @@ const cache = new Map<string, ReadmeEntry>();
 let highlighterPromise: Promise<Highlighter> | null = null;
 function getHighlighter(): Promise<Highlighter> {
 	highlighterPromise ??= createHighlighter({
-		themes: ['rose-pine'],
+		themes: [vague],
 		langs: [
 			'typescript',
 			'javascript',
@@ -65,7 +66,7 @@ const renderer = marked.use(
 			const safeLang = lang && langs.includes(lang as never) ? lang : 'text';
 			return highlighter.codeToHtml(code, {
 				lang: safeLang,
-				theme: 'rose-pine'
+				theme: 'vague'
 			});
 		}
 	})

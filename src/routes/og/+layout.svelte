@@ -22,6 +22,6 @@
 	:global(html, body) {
 		margin: 0;
 		padding: 0;
-		background: oklch(0.18 0.025 295);
+		background: oklch(0 0 0);
 	}
 </style>

@@ -11,9 +11,9 @@
 	</svg>
 
 	<div class="absolute inset-0 pointer-events-none">
-		<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] rounded-full bg-primary/20 blur-[140px]"></div>
-		<div class="absolute -bottom-[20%] -right-[10%] w-[55%] h-[70%] rounded-full bg-iris/15 blur-[140px]"></div>
-		<div class="absolute top-[30%] right-[25%] w-[35%] h-[45%] rounded-full bg-foam/10 blur-[120px]"></div>
+		<div class="absolute -top-[20%] -left-[10%] w-[60%] h-[80%] rounded-full bg-keyword/20 blur-[140px]"></div>
+		<div class="absolute -bottom-[20%] -right-[10%] w-[55%] h-[70%] rounded-full bg-keyword/15 blur-[140px]"></div>
+		<div class="absolute top-[30%] right-[25%] w-[35%] h-[45%] rounded-full bg-keyword/10 blur-[120px]"></div>
 	</div>
 
 	<div class="relative h-full flex flex-col justify-between px-24 py-20">
