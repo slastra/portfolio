@@ -81,7 +81,7 @@ function card(repo: Repo): Node {
 	if (repo.language && lang) {
 		facts.push(
 			h('div', { display: 'flex', alignItems: 'center', gap: 12 }, [
-				h('div', { width: 16, height: 16, borderRadius: 8, backgroundColor: lang }),
+				h('div', { width: 16, height: 16, backgroundColor: lang }),
 				h('div', { ...mono(TEXT), textTransform: 'none', letterSpacing: 1 }, repo.language)
 			])
 		);
@@ -105,7 +105,6 @@ function card(repo: Repo): Node {
 					letterSpacing: 1,
 					textTransform: 'none',
 					padding: '4px 14px',
-					borderRadius: 999,
 					border: `1px solid ${OVERLAY}`
 				},
 				topic

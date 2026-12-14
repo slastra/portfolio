@@ -5,7 +5,8 @@
 
 /* Vague (vague2k/vague.nvim) is dark only, so light mode is a companion drawn from it: cool paper
    in Vague's own blue-grey hue (285), and each accent kept at its Vague hue but taken down until it
-   holds 3:1 on the paper. The six accents are named for the Vague roles they come from. */
+   holds 3:1 on the paper. The accents are named for the Vague roles they come from; plus is
+   Vague's diff-added green. */
 :root {
 	/* Square everywhere: the frame is a ruled grid of hairlines, not floating cards. */
 	--radius: 0rem;
@@ -45,10 +46,12 @@
 	--ring: oklch(0.635 0.065 324);
 	--func: oklch(0.64 0.094 19);
 	--error: oklch(0.65 0.169 8);
-	--keyword: oklch(0.625 0.071 243);
+	/* Deeper than the 3:1 floor: at it, keyword and builtin (Go and TypeScript) read as one. */
+	--keyword: oklch(0.53 0.075 243);
 	--parameter: oklch(0.635 0.065 324);
 	--warning: oklch(0.635 0.119 72);
 	--builtin: oklch(0.625 0.04 185);
+	--plus: oklch(0.62 0.116 133);
 }
 
 /* Vague on black, as on the desktop (kitty, via tint): the page is #000000 rather than Vague's
@@ -93,6 +96,7 @@
 	--parameter: oklch(0.733 0.057 324); /* #bb9dbd */
 	--warning: oklch(0.835 0.103 72); /* #f3be7c */
 	--builtin: oklch(0.845 0.035 185); /* #b4d4cf */
+	--plus: oklch(0.678 0.101 133); /* #7fa563 */
 }
 
 @theme inline {
@@ -125,6 +129,7 @@
 	--color-parameter: var(--parameter);
 	--color-warning: var(--warning);
 	--color-builtin: var(--builtin);
+	--color-plus: var(--plus);
 
 	--font-sans: "Spectral", "Georgia", ui-serif, serif;
 	--font-heading: "Playfair Display Variable", "Georgia", ui-serif, serif;
@@ -386,13 +391,11 @@
 	background: color-mix(in oklch, var(--accent) 50%, transparent);
 	color: var(--primary);
 	padding: 0.1em 0.4em;
-	border-radius: 0.25rem;
 	border: 1px solid var(--border);
 }
 
 .readme-prose pre {
 	border: 1px solid var(--border);
-	border-radius: 0.5rem;
 	padding: 1em 1.2em;
 	overflow-x: auto;
 	margin: 1.2em 0;
@@ -422,7 +425,6 @@
 .readme-prose video {
 	display: block;
 	width: 100%;
-	border-radius: 0.5rem;
 	margin: 1em 0;
 	background: color-mix(in oklch, var(--accent) 40%, transparent);
 }
@@ -430,7 +432,6 @@
 .readme-prose img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 0.5rem;
 	margin: 1em 0;
 }
 

@@ -34,8 +34,10 @@ bun run start
 
 ## Deploying
 
-`nixpacks.toml` builds with Bun and starts the adapter-node server with `node build` on Node 22. A `Dockerfile` that builds and serves with Bun is included as well.
+Production runs on Dokploy, which builds with Railpack: `railpack.json` pins Bun 1.4.4 and starts the adapter-node server with `bun build/index.js`. A push to `main` deploys.
+
+`nixpacks.toml` is kept for the stopped copy on the old Coolify box, which is the rollback; Railpack ignores it.
 
 ## Credits
 
-Color palette by [vague.nvim](https://github.com/vague2k/vague.nvim) (MIT). Vague is dark only, so the light mode is a companion derived from its hues. The six accent tokens (`func`, `error`, `warning`, `keyword`, `builtin`, `parameter`) are named for the Vague roles they come from.
+Color palette by [vague.nvim](https://github.com/vague2k/vague.nvim) (MIT). Vague is dark only, so the light mode is a companion derived from its hues. The accent tokens (`func`, `error`, `warning`, `keyword`, `builtin`, `parameter`, `plus`) are named for the Vague roles they come from.

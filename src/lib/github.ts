@@ -46,7 +46,7 @@ export type RepoMedia = {
 	fromReadme: boolean;
 };
 
-type Accent = 'func' | 'error' | 'warning' | 'keyword' | 'builtin' | 'parameter';
+type Accent = 'func' | 'error' | 'warning' | 'keyword' | 'builtin' | 'parameter' | 'plus';
 
 // Vague's hex value for each accent (see app.css), for contexts that can't resolve the
 // CSS variables (the satori-rendered OG images, which also don't understand oklch).
@@ -56,9 +56,12 @@ export const accentHex: Record<Accent, string> = {
 	warning: '#f3be7c',
 	keyword: '#6e94b2',
 	builtin: '#b4d4cf',
-	parameter: '#bb9dbd'
+	parameter: '#bb9dbd',
+	plus: '#7fa563'
 };
 
+// Vague's two reds (func, error) sit close together, so the common languages keep to one of them:
+// Rust takes func, and Svelte the green rather than error.
 const languageAccent: Record<string, Accent> = {
 	TypeScript: 'builtin',
 	JavaScript: 'warning',
@@ -66,7 +69,7 @@ const languageAccent: Record<string, Accent> = {
 	Go: 'keyword',
 	Zig: 'warning',
 	Vue: 'keyword',
-	Svelte: 'error',
+	Svelte: 'plus',
 	Python: 'parameter',
 	C: 'builtin',
 	'C++': 'error',
@@ -96,7 +99,7 @@ export function languageColor(lang: string | null): string {
 export type Segment = { name: string; value: number; color: string };
 
 /**
- * A run of language bar segments, in the order given. The palette has six accents for far more
+ * A run of language bar segments, in the order given. The palette has seven accents for far more
  * languages, so neighbours can share one (TypeScript and C are both builtin, and sit side by side
  * when weighted by code). A segment that would touch a same-coloured neighbour is drawn in a
  * deeper shade of it, or the bar would read the two as one. `null` is the catch-all "other".
